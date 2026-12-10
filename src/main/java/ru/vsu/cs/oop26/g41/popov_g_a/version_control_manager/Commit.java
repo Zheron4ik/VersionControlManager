@@ -1,5 +1,4 @@
 package ru.vsu.cs.oop26.g41.popov_g_a.version_control_manager;
-
 import java.time.LocalDateTime;
 
 public class Commit {
@@ -15,11 +14,14 @@ public class Commit {
     }
     public int getNumber() {
         return number;
+
     }
     public String getMessage() {
+
         return message;
     }
     public LocalDateTime getCreatedAt(){
+
         return createdAt;
     }
 }
