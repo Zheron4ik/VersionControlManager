@@ -17,11 +17,9 @@ public class Commit {
 
     }
     public String getMessage() {
-
         return message;
     }
     public LocalDateTime getCreatedAt(){
-
         return createdAt;
     }
 }

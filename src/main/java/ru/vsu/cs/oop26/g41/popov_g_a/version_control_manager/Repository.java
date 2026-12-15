@@ -12,10 +12,32 @@ public class Repository {
     private final Path storeDir;
     private final List<Commit> history;
 
-    public Repository(Path workFile, Path storeDir) {
+    public Repository(Path workFile, Path storeDir) throws IOException {
         this.workFile = workFile;
         this.storeDir = storeDir;
         this.history = new ArrayList<>();
+        loadHistory();
+    }
+
+    private void loadHistory() throws IOException {
+        Path file = storeDir.resolve("history.txt");
+        if (!Files.exists(file)) {
+            return;
+        }
+        for (String line : Files.readAllLines(file)) {
+            if (line.isBlank()) {
+                continue;
+            }
+            String[] parts = line.split("\\|", 3);
+            int number = Integer.parseInt(parts[0]);
+            LocalDateTime createdAt = LocalDateTime.parse(parts[1]);
+            String message = parts[2];
+            history.add(new Commit(number, message, createdAt));
+        }
+    }
+
+    public List<Commit> log() {
+        return List.copyOf(history);
     }
     public Path getWorkFile() {
         return workFile;
