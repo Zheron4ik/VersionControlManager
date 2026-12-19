@@ -1,6 +1,7 @@
 package ru.vsu.cs.oop26.g41.popov_g_a.version_control_manager;
 
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.IOException;
@@ -17,6 +18,13 @@ public class Repository {
         this.storeDir = storeDir;
         this.history = new ArrayList<>();
         loadHistory();
+    }
+    public void checkout(int number) throws IOException {
+        Path snapshot = storeDir.resolve(number + ".snapshot");
+        if (!Files.exists(snapshot)) {
+            throw new IllegalArgumentException("Нет версии " + number);
+        }
+        Files.copy(snapshot, workFile, StandardCopyOption.REPLACE_EXISTING);
     }
 
     private void loadHistory() throws IOException {
