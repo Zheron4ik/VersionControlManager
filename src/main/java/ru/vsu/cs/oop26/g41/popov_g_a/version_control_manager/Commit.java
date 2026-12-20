@@ -7,6 +7,9 @@ public class Commit {
     private final LocalDateTime createdAt;
 
     public Commit(int number, String message, LocalDateTime createdAt) {
+        if (message == null || message.isBlank()) {
+            throw new IllegalArgumentException("Сообщение коммита пусто");
+        }
         this.number = number;
         this.message = message;
         this.createdAt = createdAt;
