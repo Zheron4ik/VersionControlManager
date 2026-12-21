@@ -1,6 +1,6 @@
 # VersionControlManager
 
-Библиотека менеджера контроля версий. Спосбна взаимодействовать только с одним файлом
+Библиотека менеджера контроля версий. Спосбна взаимодействовать только с одним файлом. Имеет [консольное Dmo](https://github.com/Zheron4ik/VersionControlManagerDemo)
 ## Требования
 JDK 21+, Maven 3.9+.
 
@@ -21,5 +21,3 @@ ru.vsu.cs.oop26.g41.popov_g_a.version_control_manager:VersionControlManager:1.0-
 ## Тесты
     mvn test   (JUnit 5, изолированные @TempDir)
 
-## Demo
-    https://github.com/Zheron4ik/VersionControlManagerDemo
