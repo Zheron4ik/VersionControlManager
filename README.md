@@ -1,6 +1,6 @@
 # VersionControlManager
 
-Библиотека менеджера контроля версий. Спосбна взаимодействовать только с одним файлом. Имеет [консольное Dmo](https://github.com/Zheron4ik/VersionControlManagerDemo)
+Библиотека менеджера контроля версий. Спосбна взаимодействовать только с одним файлом. Имеет [консольное Demo](https://github.com/Zheron4ik/VersionControlManagerDemo)
 ## Требования
 JDK 21+, Maven 3.9+.
 
