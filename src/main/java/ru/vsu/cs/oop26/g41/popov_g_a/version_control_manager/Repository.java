@@ -2,6 +2,7 @@ package ru.vsu.cs.oop26.g41.popov_g_a.version_control_manager;
 
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.io.IOException;
@@ -37,10 +38,16 @@ public class Repository {
                 continue;
             }
             String[] parts = line.split("\\|", 3);
-            int number = Integer.parseInt(parts[0]);
-            LocalDateTime createdAt = LocalDateTime.parse(parts[1]);
-            String message = parts[2];
-            history.add(new Commit(number, message, createdAt));
+            if (parts.length != 3) {
+                throw new IllegalStateException("Битая строка истории: " + line);
+            }
+            try {
+                int number = Integer.parseInt(parts[0]);
+                LocalDateTime createdAt = LocalDateTime.parse(parts[1]);
+                history.add(new Commit(number, parts[2], createdAt));
+            } catch (NumberFormatException | DateTimeParseException e) {
+                throw new IllegalStateException("Битые поля в строке истории: " + line, e);
+            }
         }
     }
 
